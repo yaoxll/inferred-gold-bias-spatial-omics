@@ -1,0 +1,19 @@
+dataset,method,channel,result,speed,duration_s,note
+GSE303070,9_local_cache,workspace manuscript_data/*.parts,PARTIAL_REUSE,,5,"found 46/109 parts (24MB) of All_cells_metadata.csv.gz; reused, skipped to 109/109"
+GSE308146,9_local_cache,workspace manuscript_data/*.parts,PARTIAL_REUSE,,5,found 30 parts/16MB of 1.2GB RDS; insufficient
+GSE303070,1_local_R_GEOquery,C:/Strawberry/R-4.3.2 (R 4.3.2),FAIL,,10,"GEOquery=FALSE; R HTTPS stack segfaults (exit 139) on any download, so package cannot be installed"
+GSE303070,2_python_aria2c_wget,PATH check,FAIL,,2,aria2c/wget/lftp/ascp/gsutil/aws all MISSING on this machine
+GSE303070,2_python_pardl_direct_6thr,HTTPS direct ProxyHandler({}) Range 512KB x6,SUCCESS,~260KB/s aggregate,145,"All_cells_metadata.csv.gz 57049910B assembled 109/109 parts; 846469 cells, Sample_type T/N (602266/244203), Manual_toplevel_pred, niches, PanCK/CD45/CD3/CD68, coords"
+GSE303070,2_python_pardl_direct_8thr,HTTPS direct Range 8MB x8,FAIL,0,46,"Processed.tar.gz (1.925GB): 8 concurrent Range triggered NCBI-wide 503, 0/230 parts; stopped to release channel"
+GSE213688_M11,2_python_pardl_direct_6thr,HTTPS direct Range 512KB x6,SUCCESS,~43KB/s,164,GSM6592058_M11_filtered_feature_bc_matrix.h5 6992563B HDF5 VALID 1405 spots; 4th section (same GSE)
+GSE303070,3_FTP_direct,ftp://ftp.ncbi.nih.gov Range 64KB,PARTIAL,41695B/s,30,"HTTP 150 stream; Range ignored, 1.25MB/57MB in 30s before timeout; viable as whole-file stream"
+GSE303070,3_FTP_proxy,ftp://ftp.ncbi.nih.gov via proxy 59601,PARTIAL,67570B/s,30,"fastest single stream (67.6KB/s), Range ignored; 57MB ~14min, 1.925GB ~8h"
+GSE303070,4_ENA_mirror,www.ebi.ac.uk/ena/portal/api/search,FAIL,,3,HTTP 400: GSE is not an ENA study accession; no supplementary mirror for GEO series tar.gz
+GSE303070,5_CELLxGENE_API,api.cellxgene.cziscience.com/curation/v1 (direct),FAIL,,145,"HTTP 200; scanned all 2311 datasets / 415 collections, 0 hits for GSE303070 or GSE308146"
+GSE303070,5_HuggingFace_API,huggingface.co/api/datasets (direct+proxy),FAIL,,40,direct WinError 10060 timeout; proxy 502 Bad Gateway
+GSE303070,5_Zenodo_Figshare_API,zenodo.org/api + api.figshare.com (direct+proxy),FAIL,,20,HTTP 403 Forbidden on both channels (WAF)
+GSE303070,5_OSF_API,api.osf.io/v2/nodes (direct),FAIL,,5,HTTP 200 but 0 results for GSE303070
+GSE303070,6_GitHub_connector,mcp__github search_repositories + search_code,FAIL,,8,"2 CRC spatial repos found but GitHub code search for ""GSE303070""/""GSE308146"" returned 0 hits"
+GSE303070,7_aspera_fasp,fasp.ncbi.nlm.nih.gov:33001,FAIL,,15,ascp MISSING; TCP port 33001 BLOCKED
+GSE303070,8_GCS_AWS_opendata,storage.googleapis.com/geo-public + s3.amazonaws.com/ncbi-geo,FAIL,,10,403 / 404: no official GEO supplementary mirror on GCS or AWS
+GSE303070,2_python_pardl_direct_4thr,HTTPS direct Range 8MB x4 (low concurrency),IN_PROGRESS,"~147KB/s aggregate (12/230 parts, 97MB in 11min)",660,Processed.tar.gz 1925123033B: 4 threads stable with zero 503; ETA ~3.5h; will assemble+verify on completion
