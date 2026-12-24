@@ -4,7 +4,7 @@
 
 ## 一句话结论
 
-**三个目标全部突破**：GSE303070（CosMx CRC，第一个独立 GSE）的细胞级元数据 + T/N 真金标 + 蛋白 marker + 人工病理/生态位注释已完整到手（57,049,910 B）；M11 h5（第四个 GSE213688 切片）完整到手（6,992,563 B）；GSE303070 的表达矩阵 `Processed.tar.gz`（1.925 GB）正在低并发稳态下载中。
+**三个目标全部突破，验收项全部达成**：GSE303070（CosMx CRC，第一个独立 GSE）的细胞级元数据 + T/N 真金标 + 蛋白 marker + 人工病理/生态位注释（57,049,910 B）**与表达矩阵** `Processed.tar.gz`（1,925,123,033 B，353 个 Seurat RDS）均已完整到手；M11 h5（第四个 GSE213688 切片）完整到手（6,992,563 B）。
 
 ## 已到手数据
 
@@ -16,7 +16,7 @@
 - **推断金标所需 marker 定量**：`Mean/Max.PanCK`、`Mean/Max.CD45`、`Mean/Max.CD3`、`Mean/Max.CD68`、`Mean/Max.DAPI`、`Mean.MembraneStain`，及空间坐标 `CenterX_global_px` / `CenterY_global_px`。
 - **临床注释**：Donor、MMR status、Sidedness、Primary tumour location、Age at Dx、Cohort（Young/Old）。
 - **关键数据事实（未做论文分析）**：N 组 `Mean.PanCK` 均值 906.3 高于 T 组 724.4，提示在 CosMx CRC 上用 PanCK 推断 T/N 的方向可能与 Visium 乳腺癌相反——跨平台验证价值高。
-- 表达矩阵：`GSE303070_Processed.tar.gz`（1,925,123,033 B）支持 Range；低并发下载进行中。
+- **表达矩阵（已完整到手）**：`manuscript_data/GSE303070_Processed.tar.gz`，1,925,123,033 B，230/230 分片组装，gzip 魔数 `1f8b` + TAR VALID，**353 个 `Processed/<Sample>-FOV_<n>.rds`**（Seurat 对象，含 T/N 各 FOV）。抽取 1 个 T（170T-120131-FOV_29，640,450 B）与 1 个 N（7N-Normal_A-FOV_10，3,817,231 B）核验：本地 R `readRDS` 返回 `class: Seurat`；Python 解压 R 序列化流确认含 `RNA`/`counts`/`data`/`features`/`Assay`/`nCount_RNA`/`orig.ident` 槽位。注：R 仅用于本地 RDS 完整性核验（无网络），访问 `dim()` 因本机缺 SeuratObject 包会段错误，正式分析仍按 Python-only 合同进行。
 
 ### 2. GSE213688_M11 — 第四个切片（同 GSE）✅ 完整
 - 文件：`d2_pilot/data/gold/visium/GSM6592058_M11_*`，h5 6,992,563 B（HDF5 VALID，1,405 spots）+ positions + scalefactors + 病理注释。
@@ -43,7 +43,7 @@
 
 - **独立 GSE 数：1 → 2**（GSE213688 Visium 乳腺癌 + GSE303070 CosMx 结直肠癌）；跨平台、跨癌种验证的数据结构已具备。
 - 原阶段1止损条件"独立 GSE 不足"**已解除**；M11 补齐后切片数达 4（M4/M8/M2/M11，但 M11 肿瘤/正常信号弱）。
-- 按用户要求，本轮**未重跑任何分析**；待 GSE303070 表达矩阵落盘后再执行跨平台 meta 与验证，冲 10+。
+- 按用户要求，本轮**未重跑任何分析**；GSE303070 的 T/N 标签、蛋白 marker 与 Seurat 表达矩阵现已全部落盘，可随时启动跨平台 meta 与验证，冲 10+。
 
 ## 合规声明
 - 全部为 NCBI GEO open access 公开数据；仅换通道/换协议/分片续传，未绕过任何访问控制；未触碰受控/dbGaP/DUA 数据。

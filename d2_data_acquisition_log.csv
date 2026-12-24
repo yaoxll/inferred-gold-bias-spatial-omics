@@ -16,4 +16,4 @@ GSE303070,5_OSF_API,api.osf.io/v2/nodes (direct),FAIL,,5,HTTP 200 but 0 results 
 GSE303070,6_GitHub_connector,mcp__github search_repositories + search_code,FAIL,,8,"2 CRC spatial repos found but GitHub code search for ""GSE303070""/""GSE308146"" returned 0 hits"
 GSE303070,7_aspera_fasp,fasp.ncbi.nlm.nih.gov:33001,FAIL,,15,ascp MISSING; TCP port 33001 BLOCKED
 GSE303070,8_GCS_AWS_opendata,storage.googleapis.com/geo-public + s3.amazonaws.com/ncbi-geo,FAIL,,10,403 / 404: no official GEO supplementary mirror on GCS or AWS
-GSE303070,2_python_pardl_direct_4thr,HTTPS direct Range 8MB x4 (low concurrency),IN_PROGRESS,"~147KB/s aggregate (12/230 parts, 97MB in 11min)",660,Processed.tar.gz 1925123033B: 4 threads stable with zero 503; ETA ~3.5h; will assemble+verify on completion
+GSE303070,2_python_pardl_direct_4thr,HTTPS direct Range 8MB x4 (low concurrency),SUCCESS,~147KB/s aggregate (4 threads x 8MB Range),19440,GSE303070_Processed.tar.gz 1925123033B assembled 230/230 parts; gzip+TAR VALID 353 entries Processed/*.rds; R readRDS -> class Seurat; T/N sample RDS contain RNA/counts/data/features/nCount_RNA slots
