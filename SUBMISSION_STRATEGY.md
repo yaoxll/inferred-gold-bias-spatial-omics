@@ -3,10 +3,11 @@
 ## 一句话定位
 **不是**"又一个审计/竞品论文"，而是"推断金标偏差的量化特征学"：证明偏差方向依赖**推断方法×组织×统计量**，log2FC 与 t 统计量可解耦，且推断标签测的是"错误区室"。
 
-## 目标期刊（按冲刺顺序）
-1. **Genome Biology**（冲刺）：方法学短文/Research Article。卖点=量化特征+概念框架（三模式）+可运行诊断流程。风险=只有2个切片，编辑可能要求更多数据集。
-2. **Briefings in Bioinformatics**（稳妥）：方法学比较/基准。接受"轻量诊断流程+真实数据示例"，2切片可接受。
-3. **GigaScience**（保底）：数据+软件+短文。强调开源诊断工具与 GSE213688 重分析。
+## 目标期刊（2026-12-25 最终定稿，8 分定位）
+1. **Briefings in Bioinformatics**（主投）：方法学比较/问题求解型，Format-Free，正文 4,886 词、6 主图、5 个连续编号 Supplementary。
+2. **GigaScience**（保底）：Technical Note / Research，250 词结构化摘要、开源代码 MIT、GigaDB/软件快照。
+
+> 历史记录：Genome Biology / Nature Communications 冲刺已因"无实例反转 + 独立 GSE 数不足"止损放弃（见 STAGE3_SUMMARY.md）；后经 GSE303070 样本级验证补齐第 2 个独立 GSE，但明确不声称实例反转与细胞级金标验证，故维持 8 分定位。详见 `submission/Submission_checklist.md`。
 
 ## 与竞品的差异化（投稿信核心）
 - PMC13642305（CNA benchmark）：做**分类准确率**（F1/MCC/ARI），我们做**效应量偏差结构**（fold-change vs t 解耦），互补非竞争。
@@ -27,7 +28,7 @@
 ## Cover letter 草稿（英文，要点）
 > We submit a methodological short report characterizing a previously under-appreciated property of inferred gold standards in spatial transcriptomics: the bias is not a single inflation factor but a method-, tissue-, and statistic-dependent phenomenon. Using two pathologist-annotated Visium breast cancer sections, we show that fold-change inflation and test-statistic inflation decouple, and that inferred labels surface stromal/immune genes rather than amplifying tumor biology. This complements recent CNA-inference benchmarks and histology-anchored studies by providing a quantitative diagnostic framework applicable to any ST study lacking pathology ground truth.
 
-## 作者贡献/数据可用性
-- 数据：GSE213688、GSE308146（GEO open access）。
-- 代码：manuscript/code + figures/figX/code（Git 提交）。
+## 作者贡献/数据可用性（最终版见 submission/Submission_checklist.md）
+- 数据：GSE213688（M4/M8/M2/M11）、GSE303070（样本级真金标+批次量化）、GSE308146（识别未用），全部 GEO open access。
+- 代码：manuscript/code + figures/figX/code（Git 提交，MIT licence）。
 - 所有数值来自真实计算，bootstrap 1000 次，seed=100。

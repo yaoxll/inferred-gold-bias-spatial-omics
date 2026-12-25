@@ -1,16 +1,18 @@
 # Manuscript: Inferred-gold bias in spatial transcriptomics
 
-方法学短文（目标 Genome Biology / Briefings in Bioinformatics / GigaScience）。
+方法学短文定稿（8 分定位，主投 Briefings in Bioinformatics / 保底 GigaScience）。
 **所有结果来自真实 GEO 数据计算，无占位、无编造。**
 
 ## 目录
-- `Manuscript.md` — 英文稿件（~4,040 词）
+- `Manuscript.md` — 英文定稿（正文 4,886 词；6 主图；Data availability + 作者贡献/伦理/COI/AI 披露）
+- `submission/` — 投稿包（Cover letter、GigaScience 250 词结构化摘要、期刊格式核对、投稿清单与止损、代码发布脚本）
+- `supplementary/` — Supplementary File S1–S5（连续编号）
 - `FIGURE_PLAN.md` — 中文图集规划（Phase 1）
-- `SUBMISSION_STRATEGY.md` — 中文投稿策略
-- `data/` — 分析产生的矩阵（core_bias_matrix.csv, boundary_width_ari.csv）
-- `code/core_analysis.py` — 主分析（跨方法×数据集效应量）
-- `figures/fig1-4/{code,output}/` — 每张图独立可复现，PDF+PNG 双格式（≥300dpi）
-- `raw_data/` — 见 `../d2_pilot/data/gold/visium/`（GSE213688 M4/M8 原始 h5 + 病理注释）
+- `SUBMISSION_STRATEGY.md` — 中文投稿策略（已更新至最终 8 分定位）
+- `data/` — 分析产生的矩阵（core_bias_matrix.csv, boundary_width_ari.csv, meta_analysis.csv 等）
+- `code/` — 主分析、工具等价、meta、GSE303070 预处理/审计/批次脚本
+- `figures/fig1-6/{code,output}/` — 每张图独立可复现，PDF+PNG 双格式（≥300dpi）
+- `gse303070_*.xlsx` — GSE303070 伪 bulk DE、细胞级审计、批次量化结果表
 
 ## 复现
 ```bash
