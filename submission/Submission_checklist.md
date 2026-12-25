@@ -35,15 +35,15 @@ Supplementary 编号 **S1–S5 连续无缺号**，与 `Manuscript.md` 的 Suppl
 
 ## 三、Data availability / 作者贡献 / 利益冲突 / 伦理（可直接粘贴至投稿系统）
 
-- **Data availability:** GSE213688 (M4 = GSM6592051, M8 = GSM6592055, M2 = GSM6592049, M11 = GSM6592058), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213688 ; GSE303070 (DOI 10.64898/2025.12.09.693138v1), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303070 ; GSE308146 (identified, not used), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308146 ; code and derived matrices at `PENDING_REPO_URL` (commit `PENDING_RELEASE_COMMIT`, MIT).
+- **Data availability:** GSE213688 (M4 = GSM6592051, M8 = GSM6592055, M2 = GSM6592049, M11 = GSM6592058), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE213688 ; GSE303070 (DOI 10.64898/2025.12.09.693138v1), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE303070 ; GSE308146 (identified, not used), https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308146 ; code and derived matrices at https://github.com/yaoxll/inferred-gold-bias-spatial-omics (commit `9a44483240e3acd51d8a2a2140eae1d912a8d8a0`, MIT).
 - **Authors' contributions:** 按 CRediT 角色填写（Conceptualization / Methodology / Software / Formal analysis / Investigation / Data curation / Visualization / Writing – original draft / Writing – review & editing），见 `Manuscript.md` 占位段。
 - **Competing interests:** The authors declare no competing interests.
 - **Ethics:** Not applicable — secondary analysis of de-identified, open-access GEO datasets; no ethics approval required; source studies obtained their own approvals.
 - **AI disclosure:** Generative AI assisted with drafting and code development; all analyses were executed and verified by the authors; no AI tool is listed as an author.
 
-## 四、投稿前 3 项人工动作
+## 四、投稿前人工动作清单（1/3 已完成）
 
-1. GitHub 建仓并推送：当前集成 token 无建仓权限、本机 git 无写凭据，已穷尽尝试；在有写权限的终端运行 `GITHUB_USER=<login> bash submission/publish_code.sh`，然后把真实仓库 URL 与 commit hash 替换 `Manuscript.md` 与投稿系统的 `PENDING_*` 占位符。
+1. ✅ **GitHub 公开代码仓库已完成**：https://github.com/yaoxll/inferred-gold-bias-spatial-omics （MIT，commit `9a44483240e3acd51d8a2a2140eae1d912a8d8a0`）；`Manuscript.md` 与投稿系统的 Data availability 已回填真实链接与 commit hash，不再含 `PENDING_*` 占位符。若后续本地有新提交，重新推送后同步更新 Data availability 中的 commit hash 即可。
 2. 填写作者姓名、单位、通讯邮箱、ORCID、CRediT 贡献与基金信息（或填"无专项资助"）。
 3. BIB 初投为 Format-Free；转投 GigaScience 时替换 250 词结构化摘要、补 `Availability of source code and requirements` 与 6 张图的 alt text，按 85/170 mm 复核图尺寸。
 
