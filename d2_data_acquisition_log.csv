@@ -17,3 +17,6 @@ GSE303070,6_GitHub_connector,mcp__github search_repositories + search_code,FAIL,
 GSE303070,7_aspera_fasp,fasp.ncbi.nlm.nih.gov:33001,FAIL,,15,ascp MISSING; TCP port 33001 BLOCKED
 GSE303070,8_GCS_AWS_opendata,storage.googleapis.com/geo-public + s3.amazonaws.com/ncbi-geo,FAIL,,10,403 / 404: no official GEO supplementary mirror on GCS or AWS
 GSE303070,2_python_pardl_direct_4thr,HTTPS direct Range 8MB x4 (low concurrency),SUCCESS,~147KB/s aggregate (4 threads x 8MB Range),19440,GSE303070_Processed.tar.gz 1925123033B assembled 230/230 parts; gzip+TAR VALID 353 entries Processed/*.rds; R readRDS -> class Seurat; T/N sample RDS contain RNA/counts/data/features/nCount_RNA slots
+GSE303070,10_toolchain_install_R_GEOquery,C:/Strawberry/R-4.3.2 + GEOquery 2.70.0 + R.oo + ~/.Rprofile curl --ssl-no-revoke,SUCCESS,,30,"root cause of old exit139/SSL error was Schannel CRYPT_E_REVOCATION_OFFLINE (0x80092013), not R; getGEO('GSE303070', GSEMatrix=FALSE) returned 352 GSM"
+GSE303070,10_toolchain_install_cli,aria2c 1.37.0 / wget 1.25.0 / lftp 4.9.3 / gsutil 5.39 / gcloud 596.0.2 / aws 2.44.8 / ascp 4.4.3.870,SUCCESS,,,"all installed to tools/bin; aria2c-ssl, wget, lftp, curl all fetched NCBI HTTPS 739B; ascp -A licensed OK; fasp 33001 still TimeoutError (network-side block)"
+

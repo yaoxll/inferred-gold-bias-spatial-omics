@@ -32,12 +32,12 @@
 | **有效（主力）** | HTTPS 直连（`ProxyHandler({})`）+ 低并发 Range 分片 | 6 线程 × 512KB 稳定（~260KB/s）；**8 线程 × 8MB 触发全域 503，已停用** |
 | 有效（备选） | FTP 代理单流 | 67.6 KB/s，最快单流，但 Range 被忽略 |
 | 有效（二次分发检索） | CELLxGENE API 直连 200 | 全库 2311 datasets / 415 collections 无目标 GSE |
-| 失败 | 本地 R / GEOquery | 包未装且 R HTTPS 栈段错误（exit 139） |
-| 失败 | aria2c / wget / lftp / ascp / gsutil / aws | 本机均未安装；fasp 33001 被封 |
-| 失败 | HuggingFace / Zenodo / Figshare / OSF / GitHub code | 502 / 403 / 0 命中 |
-| 失败 | ENA / GCS / AWS 公开桶 | 无 GEO supplementary 镜像 |
+| 失败（2026-12-25 已修复） | 本地 R / GEOquery | 当时包未装且 HTTPS 失败；根因实为 Schannel `CRYPT_E_REVOCATION_OFFLINE (0x80092013)`，已通过 `~/.Rprofile` 的 `curl --ssl-no-revoke` 修复，GEOquery 2.70.0 + R.oo 装好，`getGEO("GSE303070")` 实测 352 GSM |
+| 失败（2026-12-25 工具已补齐） | aria2c / wget / lftp / ascp / gsutil / aws | 全部已安装到 `tools/bin` 并实测；aria2c-ssl/wget/lftp/curl 均可拉取 NCBI HTTPS；ascp 4.4.3.870 许可正常，但 fasp 33001 端口仍被网络侧封锁 |
+| 失败（服务端限制） | HuggingFace / Zenodo / Figshare / OSF / GitHub code | 502 / 403 / 0 命中 |
+| 失败（服务端无镜像） | ENA / GCS / AWS 公开桶 | 无 GEO supplementary 镜像；装好 gsutil/aws 亦无法改变 |
 
-详细逐手段记录见 `d2_data_acquisition_log.csv`（17 行，含通道、命令、结果、速度、耗时、备注）。
+详细逐手段记录见 `d2_data_acquisition_log.csv`（21 行，含通道、命令、结果、速度、耗时、备注）；工具链安装与根因见 `TOOLCHAIN_SETUP.md` 与 `toolchain_install_log.csv`。
 
 ## 对稿件止损判定的影响
 
